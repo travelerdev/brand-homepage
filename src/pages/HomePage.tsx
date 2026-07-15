@@ -4,7 +4,7 @@ import { ProductsSection } from "../components/ProductsSection";
 import StatusSection from "../components/StatusSection";
 import TeamSection from "../components/TeamSection";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <div className="flex flex-col">
       <section className="body-font min-h-screen flex-grow flex flex-col justify-center items-stretch">

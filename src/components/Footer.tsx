@@ -1,5 +1,5 @@
-import Link from "next/link";
-import Globe from "../../public/img/globe.svg";
+import { Link } from "react-router";
+import Globe from "../assets/img/globe.svg?react";
 
 export default function Footer() {
   return (
@@ -13,7 +13,7 @@ export default function Footer() {
             © Traveler Dev Ltd (Registered England 13120175)
           </p>
           <span className="inline-flex sm:ml-auto sm:mt-0 mt-4 items-center justify-center sm:justify-start">
-            <Link href="/support" className="ml-3 text-gray-500 font-bold">
+            <Link to="/support" className="ml-3 text-gray-500 font-bold">
               Support
             </Link>
             <span className="ml-3 text-gray-500">&bull;</span>

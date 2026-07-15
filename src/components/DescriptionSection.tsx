@@ -1,5 +1,4 @@
 import classnames from "classnames";
-import Link from "next/link";
 import { PropsWithChildren, ReactNode } from "react";
 
 interface Props {
@@ -33,7 +32,12 @@ export const DescriptionLink = ({
   children,
   className
 }: PropsWithChildren<{ href: string; className?: string }>) => (
-  <Link href={href} className={classnames([className, "notable-link"])}>
+  <a
+    href={href}
+    className={classnames([className, "notable-link"])}
+    rel="noreferrer noopener"
+    target="_blank"
+  >
     <>
       {children}
       <svg
@@ -48,5 +52,5 @@ export const DescriptionLink = ({
         <path d="M5 12h14M12 5l7 7-7 7" />
       </svg>
     </>
-  </Link>
+  </a>
 );

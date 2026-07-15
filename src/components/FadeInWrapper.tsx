@@ -1,5 +1,3 @@
-"use client";
-
 import classNames from "classnames";
 import { PropsWithChildren, useEffect, useState } from "react";
 
