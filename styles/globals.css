@@ -60,3 +60,9 @@ a.notable-link:hover {
   @apply text-purple-800;
   @apply bg-purple-100;
 }
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
