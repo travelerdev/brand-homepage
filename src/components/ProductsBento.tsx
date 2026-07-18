@@ -33,45 +33,6 @@ const products: Product[] = [
     )
   },
   {
-    name: "QReatures",
-    job: "Scan a QR code to hatch a virtual pet; scan barcodes to feed it. A pocket monster game hiding in every shop window.",
-    status: "building",
-    icon: (
-      <svg
-        className="mini-ico"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </svg>
-    )
-  },
-  {
-    name: "Stick With Me",
-    job: "Sticker charts to motivate yourself — or your kids — one small win at a time.",
-    status: "building",
-    icon: (
-      <svg
-        className="mini-ico"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M5 4h14v16l-7-4-7 4z" />
-      </svg>
-    )
-  },
-  {
     name: "LieTimer",
     job: "A visual timer that quietly fibs about how long it actually runs. Honest dishonesty.",
     status: "building",
@@ -88,62 +49,6 @@ const products: Product[] = [
         <circle cx="12" cy="13" r="8" />
         <path d="M12 9v4l2.5 2" />
         <path d="M9 3h6" />
-      </svg>
-    )
-  },
-  {
-    name: "Lunapaw",
-    job: "In development — details soon. (We'll tell you when it's ready.)",
-    status: "building",
-    icon: (
-      <svg
-        className="mini-ico"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M3 12c4 0 4-6 8-6s4 6 8 6" />
-        <path d="M3 18c4 0 4-6 8-6s4 6 8 6" />
-      </svg>
-    )
-  },
-  {
-    name: "MahjongLand",
-    job: "American mahjong, online, with friends and family. Tile up.",
-    status: "concept",
-    icon: (
-      <svg
-        className="mini-ico"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M3 6h18M3 12h18M3 18h18" />
-        <path d="M8 3v18" />
-      </svg>
-    )
-  },
-  {
-    name: "BumpSwipe",
-    job: "A Tinder-style swiping game for couples hunting a baby name they both like.",
-    status: "concept",
-    icon: (
-      <svg
-        className="mini-ico"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" />
       </svg>
     )
   }
@@ -264,6 +169,12 @@ export default function ProductsBento() {
                 </p>
                 <p className="text-[0.86rem] italic text-muted mt-0">
                   Shuttered in favor of Instant Domain Search.
+                </p>
+              </div>
+              <div>
+                <p className="font-bold text-ink-soft">Clawbubble</p>
+                <p className="text-[0.9rem] text-muted mt-0.5">
+                  An on-demand openclaw SaaS.
                 </p>
               </div>
             </div>

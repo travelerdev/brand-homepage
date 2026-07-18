@@ -39,11 +39,15 @@ body {
 }
 
 a {
-  color: var(--color-clay);
   text-decoration: none;
+  transition: color 150ms ease;
 }
 
-a:hover {
+a:not([class]) {
+  color: var(--color-clay);
+}
+
+a:not([class]):hover {
   color: var(--color-clay-ink);
 }
 

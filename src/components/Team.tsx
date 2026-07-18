@@ -19,8 +19,8 @@ export default function Team() {
             </a>
           </p>
           <p className="font-mono text-[0.72rem] text-muted tracking-[0.04em] mt-1">
-            Solo founder &middot; plus a small network of trusted collaborators
-            when a project needs it
+            Plus a small network of trusted collaborators when a project needs
+            it
           </p>
         </div>
       </div>

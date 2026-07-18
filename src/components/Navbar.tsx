@@ -93,7 +93,7 @@ export default function Navbar() {
           </a>
           <a
             href="mailto:hi@traveler.dev"
-            className="text-surface bg-ink px-4 py-2 rounded-[10px] text-[0.92rem] hover:bg-clay hover:text-surface transition-colors"
+            className="text-surface bg-ink px-4 py-2 rounded-[10px] text-[0.92rem] hover:bg-clay hover:text-white transition-colors"
           >
             Start a project
           </a>

@@ -8,9 +8,8 @@ export default function Studio() {
         <div className="grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr] gap-[clamp(24px,4vw,52px)] items-center">
           <div>
             <p className="text-[clamp(1.4rem,2.6vw,1.85rem)] leading-[1.3] tracking-[-0.01em] font-bold m-0">
-              We&rsquo;re the product team behind these apps — and we build
-              products for <span className="text-clay">other companies</span>,
-              too.
+              The product mind behind these apps — and product development for{" "}
+              <span className="text-clay">other companies</span>, too.
             </p>
             <div className="mt-5 text-ink-soft max-w-[50ch]">
               <p className="mt-2">
@@ -38,7 +37,7 @@ export default function Studio() {
             </p>
             <a
               href="mailto:hi@traveler.dev?subject=Product%20development"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] font-bold text-[0.98rem] bg-clay text-surface hover:bg-clay-ink transition-colors self-start active:translate-y-px active:scale-[0.99]"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] font-bold text-[0.98rem] bg-clay text-white hover:bg-clay-ink transition-colors self-start active:translate-y-px active:scale-[0.99]"
             >
               Get in touch
               <svg
