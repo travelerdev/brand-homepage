@@ -1,62 +1,36 @@
-"use client";
-
 import classnames from "classnames";
 import { DateTime } from "luxon";
 import { useEffect, useState } from "react";
 import { DescriptionSection, DescriptionTitle } from "./DescriptionSection";
+
+function computeStatus(milTime: number): [string, string] {
+  if (milTime > 30 && milTime < 845)
+    return ["Probably asleep...", "feature-purple"];
+  if (milTime >= 845 && milTime < 930) return ["Breakfast!", "feature-amber"];
+  if (milTime >= 1245 && milTime < 1315) return ["Lunch!", "feature-amber"];
+  if (milTime >= 1530 && milTime < 1550) return ["Tea time!", "feature-blue"];
+  if (milTime >= 1930 && milTime < 2030) return ["Dinner!", "feature-amber"];
+  if (milTime >= 2300) return ["Relaxing", "feature-gray"];
+  return ["Probably working...", "feature-green"];
+}
 
 const StatusSection = () => {
   const loc = "London, England";
   const tz = "Europe/London";
 
   const [blinkOn, setBlinkOn] = useState(true);
-  const [currentTime, setCurrentTime] = useState<DateTime | undefined>(
-    undefined
-  );
-  const [currentStatus, setCurrentStatus] = useState<string>(
-    "Exploring outer space..."
-  );
-  const [currentFeatureColor, setCurrentFeatureColor] =
-    useState<string>("feature-indigo");
+  const currentTime = DateTime.local().setZone(tz);
+  const milTime = currentTime.hour * 100 + currentTime.minute;
+  const [currentStatus, currentFeatureColor] = computeStatus(milTime);
 
-  const time = currentTime?.toLocaleString(DateTime.TIME_SIMPLE);
+  const time = currentTime.toLocaleString(DateTime.TIME_SIMPLE);
 
   useEffect(() => {
-    setCurrentTime(DateTime.local().setZone(tz));
-
-    setTimeout(() => {
+    const id = setTimeout(() => {
       setBlinkOn(!blinkOn);
     }, 1000);
+    return () => clearTimeout(id);
   }, [blinkOn]);
-
-  useEffect(() => {
-    if (currentTime) {
-      const milTime = currentTime.hour * 100 + currentTime.minute;
-
-      if (milTime > 30 && milTime < 845) {
-        setCurrentStatus("Probably asleep...");
-        setCurrentFeatureColor("feature-purple");
-      } else if (milTime >= 845 && milTime < 930) {
-        setCurrentStatus("Breakfast!");
-        setCurrentFeatureColor("feature-amber");
-      } else if (milTime >= 1245 && milTime < 1315) {
-        setCurrentStatus("Lunch!");
-        setCurrentFeatureColor("feature-amber");
-      } else if (milTime >= 1530 && milTime < 1550) {
-        setCurrentStatus("Tea time!");
-        setCurrentFeatureColor("feature-blue");
-      } else if (milTime >= 1930 && milTime < 2030) {
-        setCurrentStatus("Dinner!");
-        setCurrentFeatureColor("feature-amber");
-      } else if (milTime >= 2300) {
-        setCurrentStatus("Relaxing");
-        setCurrentFeatureColor("feature-gray");
-      } else {
-        setCurrentStatus("Probably working...");
-        setCurrentFeatureColor("feature-green");
-      }
-    }
-  }, [currentTime]);
 
   const featureDotClasses = classnames([
     "w-4 h-4 ml-1 mr-1 rounded-lg bg-gray-100 border-gray-200 border-solid border inline-block overflow-hidden"

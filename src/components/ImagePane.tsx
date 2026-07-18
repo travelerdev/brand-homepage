@@ -1,5 +1,4 @@
-import Link from "next/link";
-import Globe from "../../public/img/globe.svg";
+import Globe from "../assets/img/globe.svg?react";
 
 const ImagePane = () => {
   return (
@@ -14,9 +13,9 @@ const ImagePane = () => {
         and product development support for companies.
       </p>
       <div className="flex flex-row items-center justify-center">
-        <Link className="notable-link" href="mailto:hi@traveler.dev">
+        <a className="notable-link" href="mailto:hi@traveler.dev">
           ✉️ Get in touch…
-        </Link>
+        </a>
       </div>
     </div>
   );

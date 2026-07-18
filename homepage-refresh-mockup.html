@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Traveler Dev — homepage refresh proposal (hi-fi mockup)</title>
+<meta name="description" content="Hi-fi mockup proposal for refreshing traveler.dev. Layout, brand identity, and graphics direction. Del (Product Lead), TRA-84." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400,700&family=PT+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f6f4ef;
+    --surface:#fffdf9;
+    --ink:#1c1b19;
+    --ink-soft:#43413c;
+    --muted:#74726c;
+    --line:#e7e3da;
+    --line-strong:#d8d3c7;
+    --clay:#b15a39;
+    --clay-ink:#8c3f24;
+    --clay-soft:#f1e4db;
+    --clay-tint:#fbf3ee;
+    --st-working:#4a8a5c;
+    --st-asleep:#7a5a9a;
+    --st-meal:#c0853a;
+    --st-tea:#3f6f9e;
+    --st-relax:#8a8a86;
+
+    --sans:"PT Sans",system-ui,-apple-system,Segoe,Roboto,sans-serif;
+    --mono:"PT Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --h1:clamp(2.4rem,5.2vw,3.6rem);
+    --h2:clamp(1.6rem,3.1vw,2.1rem);
+    --body:1.0625rem;
+    --small:0.9rem;
+    --label:0.72rem;
+
+    --r-card:14px;
+    --r-btn:10px;
+    --r-pill:999px;
+
+    --section:clamp(3.2rem,8vw,6rem);
+    --container:1180px;
+
+    --nav-h:64px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:var(--clay);text-decoration:none}
+  a:hover{color:var(--clay-ink)}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:var(--label);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--clay);
+    display:inline-block;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    height:var(--nav-h);
+    background:rgba(246,244,239,.82);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.02rem;color:var(--ink)}
+  .brand svg{width:26px;height:26px;color:var(--ink);flex:none}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{color:var(--ink-soft);font-size:.95rem}
+  .nav-links a:hover{color:var(--clay)}
+  .nav-links .cta-nav{
+    color:var(--surface);
+    background:var(--ink);
+    padding:8px 16px;
+    border-radius:var(--r-btn);
+    font-size:.92rem;
+  }
+  .nav-links .cta-nav:hover{background:var(--clay);color:var(--surface)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:clamp(2.4rem,5vw,3.4rem);padding-bottom:clamp(2.4rem,5vw,3.6rem)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+  .hero h1{
+    font-size:var(--h1);
+    line-height:1.04;
+    letter-spacing:-.02em;
+    font-weight:700;
+    margin:.7rem 0 0;
+  }
+  .hero h1 .accent{color:var(--clay)}
+  .hero .sub{
+    margin:1.15rem 0 0;
+    max-width:46ch;
+    color:var(--ink-soft);
+    font-size:1.1rem;
+    line-height:1.55;
+  }
+  .hero-cta{display:flex;gap:12px;margin-top:1.6rem;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 20px;border-radius:var(--r-btn);
+    font-weight:700;font-size:.98rem;cursor:pointer;border:1px solid transparent;
+    transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn-primary{background:var(--ink);color:var(--surface)}
+  .btn-primary:hover{background:var(--clay);color:var(--surface)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--clay);color:var(--clay)}
+  .btn .arr{width:15px;height:15px}
+
+  .mascot{display:flex;justify-content:center;align-items:center;position:relative}
+  .mascot svg{
+    width:min(360px,40vw);height:auto;color:var(--ink);
+    animation:bob 6s ease-in-out infinite;
+  }
+  .mascot .halo{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 50% 45%,var(--clay-tint),transparent 62%);
+    width:78%;height:78%;z-index:-1;filter:blur(4px);
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @media (prefers-reduced-motion:reduce){.mascot svg{animation:none}}
+
+  /* ---------- Status strip ---------- */
+  .status{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+  }
+  .status .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:13px;padding-bottom:13px}
+  .status .lbl{font-family:var(--mono);font-size:var(--label);letter-spacing:.06em;color:var(--muted)}
+  .status .val{font-family:var(--mono);font-size:.82rem;color:var(--ink)}
+  .status .sep{color:var(--line-strong)}
+  .dot{
+    display:inline-block;width:11px;height:11px;border-radius:50%;
+    background:var(--st-working);box-shadow:0 0 0 3px rgba(0,0,0,.04);
+    animation:pulse 2.2s ease-in-out infinite;vertical-align:-1px;
+  }
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+  .status .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+
+  /* ---------- Section heads ---------- */
+  section{padding-top:var(--section);padding-bottom:var(--section)}
+  .sec-head{max-width:60ch;margin-bottom:2.2rem}
+  .sec-head h2{font-size:var(--h2);line-height:1.08;letter-spacing:-.01em;margin:.5rem 0 0;font-weight:700}
+  .sec-head p{margin:.7rem 0 0;color:var(--ink-soft);max-width:54ch}
+
+  /* ---------- Products bento ---------- */
+  .products{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--r-card);
+    padding:22px;
+    display:flex;flex-direction:column;gap:10px;
+    transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 10px 24px -18px rgba(28,27,25,.32)}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card h3{margin:0;font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+  .card .job{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+  .card .link{margin-top:auto;font-size:.85rem;font-weight:700;color:var(--clay);display:inline-flex;align-items:center;gap:6px}
+  .pill{
+    font-family:var(--mono);font-size:var(--label);letter-spacing:.05em;text-transform:uppercase;
+    padding:4px 9px;border-radius:var(--r-pill);border:1px solid var(--line-strong);color:var(--ink-soft);white-space:nowrap;
+  }
+  .pill-live{color:#3c7a4d;border-color:#bcd9c2;background:#eef6f0}
+  .pill-build{color:var(--clay);border-color:var(--clay-soft);background:var(--clay-tint)}
+  .pill-concept{color:var(--muted);border-color:var(--line);background:var(--surface)}
+
+  .card.live{grid-column:span 3}
+  .card.live .job{font-size:1rem;max-width:38ch}
+  .card.build{grid-column:span 3}
+  .card.small{grid-column:span 2}
+  .card .mini-ico{width:30px;height:30px;color:var(--clay);opacity:.85;margin-bottom:2px}
+
+  .hall{
+    margin-top:30px;border:1px dashed var(--line-strong);border-radius:var(--r-card);
+    padding:22px 24px;background:repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(28,27,25,.015) 14px,rgba(28,27,25,.015) 15px);
+  }
+  .hall h3{margin:0 0 14px;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:9px}
+  .hall h3 .tag{font-family:var(--mono);font-size:var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  .hall-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .hall-item .name{font-weight:700;color:var(--ink-soft)}
+  .hall-item .note{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+  .hall-item .retired{margin:0;font-size:.86rem;font-style:italic;color:var(--muted)}
+
+  /* ---------- Studio ---------- */
+  .studio{position:relative;overflow:hidden}
+  .studio-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(24px,4vw,52px);align-items:center}
+  .studio .lead{font-size:clamp(1.4rem,2.6vw,1.85rem);line-height:1.3;letter-spacing:-.01em;font-weight:700;margin:0}
+  .studio .lead .accent{color:var(--clay)}
+  .studio .body{margin:1.2rem 0 0;color:var(--ink-soft);max-width:50ch}
+  .studio .body p{margin:.6rem 0}
+  .studio-card{
+    background:var(--ink);color:var(--surface);border-radius:var(--r-card);padding:28px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .studio-card .k{font-family:var(--mono);font-size:var(--label);letter-spacing:.12em;text-transform:uppercase;color:#cdbfa6}
+  .studio-card .t{font-size:1.15rem;line-height:1.4;margin:0}
+  .studio-card .btn-primary{background:var(--clay);color:var(--surface);align-self:flex-start}
+  .studio-card .btn-primary:hover{background:var(--clay-ink)}
+  .studio .clerk{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:var(--label);color:#cdbfa6;letter-spacing:.04em}
+
+  /* ---------- Team ---------- */
+  .team{border-top:1px solid var(--line);background:var(--surface)}
+  .team .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .team .avatar{
+    width:64px;height:64px;border-radius:50%;flex:none;
+    background:var(--clay-tint);border:1px solid var(--clay-soft);
+    display:flex;align-items:center;justify-content:center;color:var(--clay);font-weight:700;font-size:1.3rem;
+  }
+  .team p{margin:0;color:var(--ink-soft)}
+  .team .who{font-size:1.15rem;color:var(--ink);font-weight:700}
+  .team .who a{color:var(--clay)}
+  .team .meta{font-family:var(--mono);font-size:var(--label);color:var(--muted);letter-spacing:.04em;margin-top:4px}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--paper);padding:26px 0}
+  footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  footer .globe{width:26px;height:26px;color:var(--ink-soft)}
+  footer .copy{font-size:.82rem;color:var(--muted)}
+  footer .links{margin-left:auto;display:flex;align-items:center;gap:18px}
+  footer .links a{color:var(--muted);font-size:.86rem}
+  footer .links a:hover{color:var(--clay)}
+
+  /* ---------- Brand direction panel (graphics proposal) ---------- */
+  .bd{background:var(--surface);border-top:1px solid var(--line)}
+  .bd-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .bd-card{
+    border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper);padding:24px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .bd-card .k{font-family:var(--mono);font-size:var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--clay)}
+  .bd-card img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#fff}
+  .bd-card .cap{font-size:.86rem;color:var(--muted)}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .sw{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .sw i{width:34px;height:34px;border-radius:8px;border:1px solid var(--line-strong);display:block}
+  .sw span{font-family:var(--mono);font-size:.62rem;color:var(--muted)}
+  .typespec{display:flex;flex-direction:column;gap:6px}
+  .typespec .s1{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+  .typespec .s2{font-family:var(--mono);font-size:.8rem;color:var(--ink-soft)}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:28px}
+    .mascot{order:-1}
+    .mascot svg{width:min(280px,62vw)}
+    .studio-grid{grid-template-columns:1fr}
+    .bd-grid{grid-template-columns:1fr}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .card.live,.card.build,.card.small{grid-column:span 2}
+    .hall-grid{grid-template-columns:1fr}
+    .nav-links{gap:16px}
+    .nav-links a:not(.cta-nav){display:none}
+  }
+  @media (max-width:560px){
+    .nav-links .cta-nav{display:inline-flex}
+    .bento{grid-template-columns:1fr}
+    .card.live,.card.build,.card.small{grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Traveler Dev home">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="62" r="40" fill="none" stroke="currentColor" stroke-width="4"/>
+        <ellipse cx="60" cy="62" rx="13" ry="40" fill="none" stroke="currentColor" stroke-width="3"/>
+        <line x1="20" y1="62" x2="100" y2="62" stroke="currentColor" stroke-width="3"/>
+        <ellipse cx="60" cy="44" rx="30" ry="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <ellipse cx="60" cy="80" rx="30" ry="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="49" cy="58" r="2.4" fill="currentColor"/>
+        <circle cx="68" cy="58" r="2.4" fill="currentColor"/>
+        <path d="M50 68 Q58.5 76 67 68" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      Traveler&nbsp;Dev
+    </a>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#studio">Studio</a>
+      <a href="#team">Team</a>
+      <a class="cta-nav" href="mailto:hi@traveler.dev">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Software studio · London</span>
+        <h1>Software products for the world.<br><span class="accent">Product development</span> for companies.</h1>
+        <p class="sub">Small, useful, slightly amusing apps — and the product team behind them, for hire.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:hi@traveler.dev">Start a project
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#products">See the products</a>
+        </div>
+      </div>
+      <div class="mascot" aria-hidden="true">
+        <span class="halo"></span>
+        <svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="62" rx="58" ry="22" fill="none" stroke="var(--clay)" stroke-width="1.6" stroke-dasharray="3 6" opacity=".55" transform="rotate(-18 60 62)"/>
+          <circle cx="104" cy="40" r="3.4" fill="var(--clay)"/>
+          <circle cx="60" cy="62" r="40" fill="none" stroke="currentColor" stroke-width="4"/>
+          <ellipse cx="60" cy="62" rx="13" ry="40" fill="none" stroke="currentColor" stroke-width="3"/>
+          <line x1="20" y1="62" x2="100" y2="62" stroke="currentColor" stroke-width="3"/>
+          <ellipse cx="60" cy="44" rx="30" ry="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <ellipse cx="60" cy="80" rx="30" ry="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="49" cy="58" r="2.4" fill="currentColor"/>
+          <circle cx="68" cy="58" r="2.4" fill="currentColor"/>
+          <path d="M50 68 Q58.5 76 67 68" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== STATUS STRIP ===================== -->
+<div class="status" aria-label="Studio status">
+  <div class="wrap">
+    <span class="lbl">STATUS</span>
+    <span class="val">London, England</span>
+    <span class="sep">·</span>
+    <span class="val" id="clock">--:--</span>
+    <span class="sep">·</span>
+    <span class="right">
+      <span class="dot" id="dot"></span>
+      <span class="val" id="status">Exploring outer space…</span>
+    </span>
+  </div>
+</div>
+
+<!-- ===================== PRODUCTS ===================== -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The products</h2>
+      <p>Mostly small, mostly playful, all useful. A few are out in the world; the rest are in the workshop.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Live -->
+      <article class="card live">
+        <div class="top">
+          <svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg>
+          <span class="pill pill-live">Live</span>
+        </div>
+        <h3>Photo Tamer</h3>
+        <p class="job">Convert and resize images to JPG or PNG — quickly, in your browser, without the upload.</p>
+        <a class="link" href="https://www.phototamer.app">phototamer.app
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <!-- Building: hero pair -->
+      <article class="card build">
+        <div class="top">
+          <svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="pill pill-build">Building</span>
+        </div>
+        <h3>QReatures</h3>
+        <p class="job">Scan a QR code to hatch a virtual pet; scan barcodes to feed it. A pocket monster game hiding in every shop window.</p>
+      </article>
+
+      <!-- Building small -->
+      <article class="card small">
+        <div class="top">
+          <svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16l-7-4-7 4z"/></svg>
+          <span class="pill pill-build">Building</span>
+        </div>
+        <h3>Stick With Me</h3>
+        <p class="job">Sticker charts to motivate yourself — or your kids — one small win at a time.</p>
+      </article>
+
+      <article class="card small">
+        <div class="top">
+          <svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 3h6"/></svg>
+          <span class="pill pill-build">Building</span>
+        </div>
+        <h3>LieTimer</h3>
+        <p class="job">A visual timer that quietly fibs about how long it actually runs. Honest dishonesty.</p>
+      </article>
+
+      <article class="card small">
+        <div class="top">
+          <svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4 0 4-6 8-6s4 6 8 6"/><path d="M3 18c4 0 4-6 8-6s4 6 8 6"/></svg>
+          <span class="pill pill-build">Building</span>
+        </div>
+        <h3>Lunapaw</h3>
+        <p class="job">In development — details soon. (We'll tell you when it's ready.)</p>
+      </article>
+
+      <!-- Concept -->
+      <article class="card small">
+        <div class="top">
+          <svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity=".0"/><path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3v18"/></svg>
+          <span class="pill pill-concept">Concept</span>
+        </div>
+        <h3>MahjongLand</h3>
+        <p class="job">American mahjong, online, with friends and family. Tile up.</p>
+      </article>
+
+      <article class="card small">
+        <div class="top">
+          <svg class="mini-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+          <span class="pill pill-concept">Concept</span>
+        </div>
+        <h3>BumpSwipe</h3>
+        <p class="job">A Tinder-style swiping game for couples hunting a baby name they both like.</p>
+      </article>
+    </div>
+
+    <!-- Hall of Fame -->
+    <div class="hall">
+      <h3>Hall of Fame <span class="tag">— products we loved and let go</span></h3>
+      <div class="hall-grid">
+        <div class="hall-item">
+          <p class="name">Tweet Sweep</p>
+          <p class="note">Delete your old tweets and keep your feed clean.</p>
+          <p class="retired">Retired after the 2023 Twitter API changes.</p>
+        </div>
+        <div class="hall-item">
+          <p class="name">Watch That Name</p>
+          <p class="note">Maintain a wishlist of your favorite domains.</p>
+          <p class="retired">Shuttered in favor of Instant Domain Search.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STUDIO (consulting) ===================== -->
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div class="studio-grid">
+      <div>
+        <p class="lead">We&rsquo;re the product team behind these apps — and we build products for <span class="accent">other companies</span>, too.</p>
+        <div class="body">
+          <p>From a rough idea to a shipped, profitable product: strategy, design, and engineering, by a team that has done it end-to-end, many times over.</p>
+          <p>Short engagements or embedded sprints. We bring the taste and the speed of a consumer app studio; you keep the IP and the roadmap.</p>
+        </div>
+      </div>
+      <aside class="studio-card" aria-label="Engagement enquiry">
+        <span class="k">Product development, for hire</span>
+        <p class="t">Got something useful (or amusing) you want built? Tell us about it.</p>
+        <a class="btn btn-primary" href="mailto:hi@traveler.dev?subject=Product%20development">Get in touch
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="clerk">hi@traveler.dev · London, England</span>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEAM ===================== -->
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="avatar" aria-hidden="true">Z</div>
+    <div>
+      <p class="who">Right now it&rsquo;s just Zack here. <a href="https://zack.computer">Who&rsquo;s Zack?</a></p>
+      <p class="meta">Solo founder · plus a small network of trusted collaborators when a project needs it</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BRAND DIRECTION (graphics proposal) ===================== -->
+<section class="bd" id="brand">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Brand direction</span>
+      <h2>The identity, refreshed</h2>
+      <p>A note on the look this proposal moves toward — mascot, color, type, and voice. Full reasoning in the brand-thinking write-up.</p>
+    </div>
+    <div class="bd-grid">
+      <div class="bd-card">
+        <span class="k">Mascot — refreshed “Globey”</span>
+        <img src="globe-mascot-refresh.png" alt="Refreshed happy-globe mascot concept: friendly line-art globe with a smile and an orbiting satellite, warm clay on off-white." />
+        <span class="cap">Proposed evolution of the existing happy-globe mark — same smile and meridians, plus a satellite on a dashed orbit to nod to “Exploring outer space…” and the Traveler name. Drawn in the single-weight line-art the brand already owns.</span>
+      </div>
+      <div class="bd-card">
+        <span class="k">System at a glance</span>
+        <div class="swatches">
+          <span class="sw"><i style="background:#f6f4ef"></i><span>paper</span></span>
+          <span class="sw"><i style="background:#fffdf9"></i><span>surface</span></span>
+          <span class="sw"><i style="background:#1c1b19"></i><span>ink</span></span>
+          <span class="sw"><i style="background:#b15a39"></i><span>clay</span></span>
+          <span class="sw"><i style="background:#f1e4db"></i><span>clay-soft</span></span>
+        </div>
+        <div class="typespec">
+          <span class="s1" style="font-family:var(--sans)">PT Sans · Display & body</span>
+          <span class="s2">PT Mono · labels, status, eyebrows</span>
+        </div>
+        <span class="cap">One accent (warm clay) locked across the page. Neutral warm-paper base. PT Sans + PT Mono — the existing wordmark family, kept and formalised into a scale.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <svg class="globe" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="62" r="40" fill="none" stroke="currentColor" stroke-width="4"/>
+      <ellipse cx="60" cy="62" rx="13" ry="40" fill="none" stroke="currentColor" stroke-width="3"/>
+      <line x1="20" y1="62" x2="100" y2="62" stroke="currentColor" stroke-width="3"/>
+      <circle cx="49" cy="58" r="2.4" fill="currentColor"/>
+      <circle cx="68" cy="58" r="2.4" fill="currentColor"/>
+      <path d="M50 68 Q58.5 76 67 68" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+    <span class="copy">© Traveler Dev Ltd (Registered England 13120175)</span>
+    <span class="links">
+      <a href="/support">Support</a>
+      <a href="https://www.twitter.com/travelerdev">Twitter</a>
+      <a href="mailto:hi@traveler.dev">hi@traveler.dev</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Live status strip — faithful to the existing StatusSection logic (London time)
+  (function(){
+    var dot = document.getElementById('dot');
+    var statusEl = document.getElementById('status');
+    var clockEl = document.getElementById('clock');
+    var colors = {
+      asleep:'var(--st-asleep)', meal:'var(--st-meal)', tea:'var(--st-tea)',
+      relax:'var(--st-relax)', working:'var(--st-working)', space:'var(--st-tea)'
+    };
+    function tick(){
+      try{
+        var now = new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false});
+        clockEl.textContent = now;
+      }catch(e){ clockEl.textContent = '--:--'; }
+      // compute status from London hour/min
+      var parts = new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false,hourCycle:'h23'});
+      var hm = parts.split(':'); var h = parseInt(hm[0],10); var m = parseInt(hm[1],10);
+      var mil = h*100 + m;
+      var label, key;
+      if (mil >= 0 && mil <= 30){ label = 'Exploring outer space…'; key='space'; }
+      else if (mil > 30 && mil < 845){ label = 'Probably asleep'; key='asleep'; }
+      else if (mil >= 845 && mil < 930){ label = 'Breakfast!'; key='meal'; }
+      else if (mil >= 1245 && mil < 1315){ label = 'Lunch!'; key='meal'; }
+      else if (mil >= 1530 && mil < 1550){ label = 'Tea time!'; key='tea'; }
+      else if (mil >= 1930 && mil < 2030){ label = 'Dinner!'; key='meal'; }
+      else if (mil >= 2300){ label = 'Relaxing'; key='relax'; }
+      else { label = 'Probably working'; key='working'; }
+      statusEl.textContent = label;
+      dot.style.background = colors[key];
+    }
+    tick(); setInterval(tick, 15000);
+  })();
+</script>
+</body>
+</html>

@@ -1,8 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=PT+Sans:wght@400,700&display=swap");
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-title: "PT Sans", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
 
 a.notable-link {
   @apply text-indigo-600 dark:text-indigo-400 inline-flex items-center;
@@ -46,8 +49,7 @@ a.notable-link:hover {
 }
 
 .colorful .colorful-shadow {
-  @apply bg-purple-100;
-  @apply bg-opacity-0;
+  @apply bg-purple-100/0;
 }
 
 .colorful:hover {
@@ -57,4 +59,10 @@ a.notable-link:hover {
 .colorful:hover .colorful-shadow {
   @apply text-purple-800;
   @apply bg-purple-100;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
 }
