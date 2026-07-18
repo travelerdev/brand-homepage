@@ -1,6 +1,5 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "traveler-homepage",
+  "name": "travelerdev-brand-homepage",
   "compatibility_date": "2026-07-18",
   "assets": {
     "directory": "./dist",
