@@ -1,68 +1,89 @@
-@import url("https://fonts.googleapis.com/css2?family=PT+Sans:wght@400,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=PT+Sans:wght@400,700&family=PT+Mono&display=swap");
 
 @import "tailwindcss";
 
 @theme {
   --font-title: "PT Sans", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
+  --font-mono: "PT Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #f6f4ef;
+  --color-surface: #fffdf9;
+  --color-ink: #1c1b19;
+  --color-ink-soft: #43413c;
+  --color-muted: #74726c;
+  --color-line: #e7e3da;
+  --color-line-strong: #d8d3c7;
+  --color-clay: #b15a39;
+  --color-clay-ink: #8c3f24;
+  --color-clay-soft: #f1e4db;
+  --color-clay-tint: #fbf3ee;
+
+  --color-st-working: #4a8a5c;
+  --color-st-asleep: #7a5a9a;
+  --color-st-meal: #c0853a;
+  --color-st-tea: #3f6f9e;
+  --color-st-relax: #8a8a86;
 }
 
-a.notable-link {
-  @apply text-indigo-600 dark:text-indigo-400 inline-flex items-center;
-  @apply transition-opacity duration-200 ease-in-out;
-  @apply opacity-100;
+html {
+  scroll-behavior: smooth;
 }
 
-a.notable-link:hover {
-  @apply opacity-70;
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-title);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Feature Dot Colors */
-
-.feature-indigo {
-  @apply bg-indigo-400 border-indigo-500;
+a {
+  text-decoration: none;
+  transition: color 150ms ease;
 }
 
-.feature-purple {
-  @apply bg-purple-500 border-purple-600;
+a:not([class]) {
+  color: var(--color-clay);
 }
 
-.feature-amber {
-  @apply bg-yellow-400 border-yellow-500;
-}
-
-.feature-blue {
-  @apply bg-blue-400 border-blue-500;
-}
-
-.feature-gray {
-  @apply bg-gray-400 border-gray-500;
-}
-
-.feature-green {
-  @apply bg-green-400 border-green-500;
-}
-
-.colorful,
-.colorful .colorful-shadow {
-  @apply text-gray-900 transition-colors duration-300 ease-in-out;
-}
-
-.colorful .colorful-shadow {
-  @apply bg-purple-100/0;
-}
-
-.colorful:hover {
-  @apply text-purple-500;
-}
-
-.colorful:hover .colorful-shadow {
-  @apply text-purple-800;
-  @apply bg-purple-100;
+a:not([class]):hover {
+  color: var(--color-clay-ink);
 }
 
 @keyframes fadeIn {
   to {
     opacity: 1;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob {
+    animation: none !important;
+  }
+  .animate-pulse-dot {
+    animation: none !important;
   }
 }

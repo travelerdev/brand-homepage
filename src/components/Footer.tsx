@@ -1,39 +1,72 @@
 import { Link } from "react-router";
-import Globe from "../assets/img/globe.svg?react";
 
 export default function Footer() {
   return (
-    <footer className="text-gray-600 body-font">
-      <div className="bg-gray-100">
-        <div className="container px-5 py-6 mx-auto flex items-center sm:flex-row flex-col">
-          <div className="flex title-font font-medium items-center md:justify-start justify-center text-gray-900 h-10 relative w-10">
-            <Globe width={40} className="text-black" />
-          </div>
-          <p className="text-sm text-gray-500 sm:ml-6 sm:mt-0 mt-4">
-            © Traveler Dev Ltd (Registered England 13120175)
-          </p>
-          <span className="inline-flex sm:ml-auto sm:mt-0 mt-4 items-center justify-center sm:justify-start">
-            <Link to="/support" className="ml-3 text-gray-500 font-bold">
-              Support
-            </Link>
-            <span className="ml-3 text-gray-500">&bull;</span>
-            <a
-              className="ml-3 text-gray-500"
-              href="https://www.twitter.com/travelerdev"
-            >
-              <svg
-                fill="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-              >
-                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
-              </svg>
-            </a>
-          </span>
-        </div>
+    <footer className="border-t border-line bg-paper py-6">
+      <div className="max-w-[1180px] mx-auto px-6 flex items-center gap-4 flex-wrap">
+        <svg
+          className="w-[26px] h-[26px] text-ink-soft"
+          viewBox="0 0 120 120"
+          aria-hidden="true"
+        >
+          <circle
+            cx="60"
+            cy="62"
+            r="40"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="4"
+          />
+          <ellipse
+            cx="60"
+            cy="62"
+            rx="13"
+            ry="40"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+          />
+          <line
+            x1="20"
+            y1="62"
+            x2="100"
+            y2="62"
+            stroke="currentColor"
+            strokeWidth="3"
+          />
+          <circle cx="49" cy="58" r="2.4" fill="currentColor" />
+          <circle cx="68" cy="58" r="2.4" fill="currentColor" />
+          <path
+            d="M50 68 Q58.5 76 67 68"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span className="text-[0.82rem] text-muted">
+          &copy; Traveler Dev Ltd (Registered England 13120175)
+        </span>
+        <span className="ml-auto flex items-center gap-4">
+          <Link
+            to="/support"
+            className="text-muted text-[0.86rem] hover:text-clay"
+          >
+            Support
+          </Link>
+          <a
+            href="https://www.twitter.com/travelerdev"
+            className="text-muted text-[0.86rem] hover:text-clay"
+          >
+            Twitter
+          </a>
+          <a
+            href="mailto:hi@traveler.dev"
+            className="text-muted text-[0.86rem] hover:text-clay"
+          >
+            hi@traveler.dev
+          </a>
+        </span>
       </div>
     </footer>
   );

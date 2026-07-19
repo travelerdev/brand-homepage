@@ -1,43 +1,104 @@
 import { Link } from "react-router";
-import Globey from "./Globey";
 
 export default function Navbar() {
   return (
-    <header className="text-gray-600 body-font border-b border-gray-100 bg-gray-50">
-      <div className="container mx-auto flex flex-wrap p-5 flex-row md:flex-row items-center justify-between">
+    <nav
+      className="sticky top-0 z-50 h-16 bg-paper/82 backdrop-blur-md backdrop-saturate-[140%] border-b border-line"
+      aria-label="Primary"
+    >
+      <div className="max-w-[1180px] mx-auto px-6 h-full flex items-center justify-between gap-6">
         <Link
           to="/"
-          className="flex title-font font-medium items-center mb-4 md:mb-0 colorful"
+          className="flex items-center gap-2 font-bold text-[1.02rem] text-ink"
+          aria-label="Traveler Dev home"
         >
-          <>
-            <div className="rounded-full colorful-shadow">
-              <Globey className="h-16 w-16" />
-            </div>
-            <span className="ml-3 font-title font-bold text-xl">
-              Traveler Dev
-            </span>
-          </>
-        </Link>
-        <Link
-          to="/"
-          className="inline-flex items-center bg-blue-100 border py-1 px-3 focus:outline-none hover:bg-blue-200 border-transparent hover:border-blue-400 rounded text-base mt-4 md:mt-0 transition-colors duration-200 ease-in-out"
-        >
-          <>
-            Home
-            <svg
+          <svg
+            viewBox="0 0 120 120"
+            className="w-[26px] h-[26px] text-ink flex-none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="60"
+              cy="62"
+              r="40"
               fill="none"
               stroke="currentColor"
+              strokeWidth="4"
+            />
+            <ellipse
+              cx="60"
+              cy="62"
+              rx="13"
+              ry="40"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+            />
+            <line
+              x1="20"
+              y1="62"
+              x2="100"
+              y2="62"
+              stroke="currentColor"
+              strokeWidth="3"
+            />
+            <ellipse
+              cx="60"
+              cy="44"
+              rx="30"
+              ry="7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+            />
+            <ellipse
+              cx="60"
+              cy="80"
+              rx="30"
+              ry="7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+            />
+            <circle cx="49" cy="58" r="2.4" fill="currentColor" />
+            <circle cx="68" cy="58" r="2.4" fill="currentColor" />
+            <path
+              d="M50 68 Q58.5 76 67 68"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.8"
               strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              className="w-4 h-4 ml-1"
-              viewBox="0 0 24 24"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </>
+            />
+          </svg>
+          Traveler&nbsp;Dev
         </Link>
+        <div className="flex items-center gap-6">
+          <a
+            href="#products"
+            className="text-ink-soft text-[0.95rem] hover:text-clay hidden md:inline"
+          >
+            Products
+          </a>
+          <a
+            href="#studio"
+            className="text-ink-soft text-[0.95rem] hover:text-clay hidden md:inline"
+          >
+            Studio
+          </a>
+          <a
+            href="#team"
+            className="text-ink-soft text-[0.95rem] hover:text-clay hidden md:inline"
+          >
+            Team
+          </a>
+          <a
+            href="mailto:hi@traveler.dev"
+            className="text-surface bg-ink px-4 py-2 rounded-[10px] text-[0.92rem] hover:bg-clay hover:text-white transition-colors"
+          >
+            Start a project
+          </a>
+        </div>
       </div>
-    </header>
+    </nav>
   );
 }

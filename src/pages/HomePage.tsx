@@ -1,22 +1,20 @@
 import Footer from "../components/Footer";
-import ImagePane from "../components/ImagePane";
-import { ProductsSection } from "../components/ProductsSection";
-import StatusSection from "../components/StatusSection";
-import TeamSection from "../components/TeamSection";
+import Hero from "../components/Hero";
+import Navbar from "../components/Navbar";
+import ProductsBento from "../components/ProductsBento";
+import StatusStrip from "../components/StatusStrip";
+import Studio from "../components/Studio";
+import Team from "../components/Team";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col">
-      <section className="body-font min-h-screen flex-grow flex flex-col justify-center items-stretch">
-        <div className="container px-5 py-8 mx-auto flex flex-wrap">
-          <ImagePane />
-          <div className="flex flex-col flex-wrap lg:py-6 -mb-10 lg:w-1/2 lg:pl-12 lg:text-left text-center w-full flex-auto">
-            <StatusSection />
-            <ProductsSection />
-            <TeamSection />
-          </div>
-        </div>
-      </section>
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+      <Hero />
+      <StatusStrip />
+      <ProductsBento />
+      <Studio />
+      <Team />
       <Footer />
     </div>
   );
